@@ -6,7 +6,13 @@ export default defineNuxtConfig({
   colorMode: { preference: 'light', fallback: 'light' },
   runtimeConfig: {
     databaseUrl: process.env.DATABASE_URL || '',
-    authSecret: process.env.AUTH_SECRET || 'dev-secret-change-in-production',
+    // Signs the session cookie. Never falls back to a usable secret in
+    // production — the server refuses to issue sessions without one.
+    authSecret:
+      process.env.AUTH_SECRET ||
+      (process.env.NODE_ENV === 'production'
+        ? ''
+        : 'medcore-local-development-secret-not-for-production'),
     public: {
       apiBase: '/api/v1',
       appName: 'MedCore Hospital',
@@ -32,7 +38,9 @@ export default defineNuxtConfig({
   },
   nitro: {
     routeRules: {
-      '/api/**': { cors: true, headers: { 'cache-control': 'no-store' } },
+      // API responses are per-user: never cached, never shared.
+      // Same-origin only — no wildcard CORS.
+      '/api/**': { headers: { 'cache-control': 'no-store' } },
     },
     externals: {
       inline: ['@vue/devtools-api'],

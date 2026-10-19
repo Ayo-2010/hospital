@@ -27,6 +27,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
+      # The server imports generated types from `@prisma/client`, so the client
+      # has to exist before typecheck runs. Generating does not need a database.
+      - name: Generate Prisma client
+        run: pnpm run db:generate
+
       - name: Lint
         run: pnpm run lint
 

@@ -278,6 +278,7 @@ model User {
   documents         Document[]
   auditLogs         AuditLog[]
   conversations     ConversationParticipant[]
+  passwordResetTokens PasswordResetToken[]
 
   @@index([lastName])
   @@index([status])
@@ -1130,4 +1131,20 @@ model AuditLog {
   @@index([userId])
   @@index([resource])
   @@index([createdAt])
+}
+
+/// A single-use, short-lived token backing the "forgot password" flow.
+/// Only a hash of the token is stored, so a database leak cannot be replayed.
+model PasswordResetToken {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
 }

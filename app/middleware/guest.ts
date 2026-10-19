@@ -1,9 +1,12 @@
-import { getServerSession } from '#server/utils/session'
+/** Keeps a signed-in user away from the login / register / reset screens. */
+export default defineNuxtRouteMiddleware(async () => {
+  const { session, fetchSession } = useSession()
 
-export default defineNuxtRouteMiddleware((to, from) => {
-  const event = to as any
-  const session = getServerSession(event)
-  if (session?.user) {
+  if (!session.value) {
+    await fetchSession()
+  }
+
+  if (session.value?.user) {
     return navigateTo('/')
   }
 })

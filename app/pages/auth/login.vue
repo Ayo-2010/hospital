@@ -118,10 +118,15 @@
 </template>
 
 <script setup lang="ts">
+import type { SessionUser } from '#shared/types/auth'
+
 definePageMeta({ middleware: ['guest'], layout: 'auth' })
 useHead({ title: 'Sign In | MedCore Hospital' })
 
+const route = useRoute()
 const router = useRouter()
+const { setSession } = useSession()
+const api = useApi()
 const email = ref('')
 const password = ref('')
 const rememberMe = ref(false)
@@ -131,14 +136,25 @@ const toast = useToast()
 async function handleLogin() {
   loading.value = true
   try {
-    await $fetch('/api/v1/auth/login', {
-      method: 'POST',
-      body: { email: email.value, password: password.value },
+    const response = await api.post<{ user: SessionUser }>('/api/v1/auth/login', {
+      email: email.value,
+      password: password.value,
     })
-    await router.push('/')
+
+    // The session cookie is set by the server; mirror it locally so guards and
+    // the header update without a round trip.
+    setSession(response.data.user)
+
+    const redirect = route.query.redirect
+    const destination =
+      typeof redirect === 'string' && redirect.length > 0 && redirect !== '/auth/login'
+        ? redirect
+        : getHomeForRoles(response.data.user.roles)
+
+    await router.push(destination)
     toast.add({ title: 'Welcome back', color: 'success' })
   } catch (error: any) {
-    toast.add({ title: error?.data?.statusMessage || 'Login failed', color: 'error' })
+    toast.add({ title: apiErrorMessage(error, 'Login failed'), color: 'error' })
   } finally {
     loading.value = false
   }

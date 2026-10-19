@@ -13,5 +13,12 @@
 </template>
 
 <script setup lang="ts">
+// These live in different component directories, so Nuxt registers them under
+// prefixed names (CommonBreadcrumbs, DashboardUserMenu, …). Import them
+// explicitly to keep the template readable.
+import Breadcrumbs from '~/components/common/Breadcrumbs.vue'
+import NotificationBell from '~/components/dashboard/NotificationBell.vue'
+import UserMenu from '~/components/dashboard/UserMenu.vue'
+
 const mobileMenuOpen = ref(false)
 </script>

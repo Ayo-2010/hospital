@@ -1,8 +1,8 @@
 <template>
-  <UDropdown
+  <UDropdownMenu
     :items="items"
-    :ui="{ width: 'w-72', content: 'p-1' }"
-    placement="bottom-end"
+    :ui="{ content: 'w-72 p-1' }"
+    :content="{ align: 'end' }"
   >
     <button
       type="button"
@@ -16,7 +16,7 @@
         >{{ unreadCount }}
       </span>
     </button>
-  </UDropdown>
+  </UDropdownMenu>
 </template>
 
 <script setup lang="ts">

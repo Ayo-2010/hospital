@@ -65,7 +65,7 @@
 
 <script setup lang="ts">
 definePageMeta({
-  middleware: ['auth'],
+  middleware: ['auth', 'role'],
   roles: ['MANAGEMENT', 'SUPER_ADMIN'],
   layout: 'dashboard',
 })

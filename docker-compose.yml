@@ -1,14 +1,14 @@
-version: "3.8"
-
 services:
   postgres:
-    image: postgres:15-alpine
-    restart: always
+    image: postgres:16-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_USER: hospital
       POSTGRES_PASSWORD: hospital123
       POSTGRES_DB: hospital
     ports:
+      # Host 5432 is also used by a locally installed PostgreSQL. Stop that
+      # service (or change this mapping) if the port is already taken.
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
@@ -16,25 +16,34 @@ services:
       test: ["CMD-SHELL", "pg_isready -U hospital -d hospital"]
       interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 10
+
+  # Applies migrations and seeds demo data once, before the app starts.
+  migrate:
+    build:
+      context: .
+      target: builder
+    restart: "no"
+    command: sh -c "pnpm db:deploy && pnpm db:seed"
+    environment:
+      DATABASE_URL: postgresql://hospital:hospital123@postgres:5432/hospital
+      AUTH_SECRET: local-docker-only-secret-change-before-deploying
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   app:
     build:
       context: .
-      dockerfile: Dockerfile
-    restart: always
+    restart: unless-stopped
     ports:
       - "3000:3000"
     environment:
       DATABASE_URL: postgresql://hospital:hospital123@postgres:5432/hospital
-      AUTH_SECRET: dev-secret-change-in-production
-      NUXT_IGNORE_LOCK: "1"
+      AUTH_SECRET: local-docker-only-secret-change-before-deploying
     depends_on:
-      postgres:
-        condition: service_healthy
-    volumes:
-      - ./prisma:/app/prisma
-    command: sh -c "pnpm db:push && pnpm db:seed && pnpm dev -- --host 0.0.0.0 --port 3000"
+      migrate:
+        condition: service_completed_successfully
 
 volumes:
   postgres_data:

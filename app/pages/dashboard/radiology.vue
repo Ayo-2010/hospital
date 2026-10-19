@@ -100,7 +100,7 @@
 
 <script setup lang="ts">
 definePageMeta({
-  middleware: ['auth'],
+  middleware: ['auth', 'role'],
   roles: ['RADIOLOGIST'],
   layout: 'dashboard',
 })

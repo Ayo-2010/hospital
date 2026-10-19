@@ -1,7 +1,11 @@
 {
-  "name": "hospital",
+  "name": "medcore-hospital",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@11.18.0",
+  "engines": {
+    "node": ">=22"
+  },
   "pnpm": {
     "allowedBuilds": [
       "@prisma/client",
@@ -21,9 +25,14 @@
     "lint": "eslint .",
     "typecheck": "nuxt typecheck",
     "db:generate": "prisma generate",
-    "db:push": "prisma db push",
-    "db:seed": "tsx prisma/seed.ts",
-    "db:migrate": "prisma migrate dev --name init"
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "prisma db seed",
+    "db:studio": "prisma studio",
+    "db:reset": "prisma migrate reset"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.139",
@@ -43,6 +52,7 @@
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
     "@types/bcrypt": "^5.0.2",
+    "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22.0.0",
     "eslint": "^10.12.0",
     "eslint-plugin-better-tailwindcss": "^4.7.0",

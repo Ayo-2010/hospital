@@ -38,7 +38,7 @@
             </h1>
             <p class="mt-2 text-sm leading-6 text-slate-600">
               If an account exists for <strong class="font-semibold text-slate-900">{{ submittedEmail }}</strong>,
-              we have sent a password-reset link. The link expires in 30 minutes.
+              we have sent a password-reset link. The link expires in one hour.
             </p>
             <p class="mt-4 text-sm leading-6 text-slate-600">
               Did not get the email? Check your spam folder or

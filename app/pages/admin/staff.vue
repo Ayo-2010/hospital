@@ -12,7 +12,7 @@
 
 <script setup lang="ts">
 definePageMeta({
-  middleware: ['auth'],
+  middleware: ['auth', 'role'],
   roles: ['SUPER_ADMIN', 'HOSPITAL_ADMIN', 'MANAGEMENT'],
   layout: 'dashboard',
 })

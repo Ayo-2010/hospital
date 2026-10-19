@@ -27,6 +27,10 @@
 </template>
 
 <script setup lang="ts">
+// `dashboard/UserMenu.vue` is registered as `DashboardUserMenu`, so import it
+// explicitly rather than relying on the prefixed auto-import name.
+import UserMenu from '~/components/dashboard/UserMenu.vue'
+
 const appName = useRuntimeConfig().public.appName
 const route = useRoute()
 const items = computed(() => getNavForPath(route.path))

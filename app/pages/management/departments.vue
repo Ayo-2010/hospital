@@ -4,4 +4,4 @@
     <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm"><p class="text-slate-600">Department management overview.</p></div>
   </div>
 </template>
-<script setup lang="ts">definePageMeta({ middleware: ['auth'], roles: ['MANAGEMENT', 'SUPER_ADMIN'], layout: 'dashboard' })</script>
+<script setup lang="ts">definePageMeta({ middleware: ['auth', 'role'], roles: ['MANAGEMENT', 'SUPER_ADMIN'], layout: 'dashboard' })</script>

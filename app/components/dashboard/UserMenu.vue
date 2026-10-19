@@ -1,11 +1,8 @@
 <template>
-  <UDropdown
+  <UDropdownMenu
     :items="items"
-    :ui="{
-      width: 'w-56',
-      content: 'p-1',
-    }"
-    placement="bottom-end"
+    :ui="{ content: 'w-56 p-1' }"
+    :content="{ align: 'end' }"
   >
     <button
       type="button"
@@ -17,13 +14,62 @@
       <span>{{ userName }}</span>
       <Icon name="i-lucide-chevron-down" class="h-4 w-4 text-slate-500" />
     </button>
-  </UDropdown>
+  </UDropdownMenu>
 </template>
 
 <script setup lang="ts">
 const router = useRouter()
 const { session, clearSession } = useSession()
-const userName = computed(() => session.value?.user?.firstName || session.value?.user?.email || 'Account')
+
+const user = computed(() => session.value?.user ?? null)
+const userName = computed(() => user.value?.firstName || user.value?.email || 'Account')
+const isPatient = computed(() => user.value?.roles.includes('PATIENT') ?? false)
+
+/**
+ * The dashboard shell is shared by every role, so the menu offers the current
+ * user's own workspace rather than hard-coded `/patient/*` links that a
+ * clinician would be bounced out of.
+ */
+const items = computed(() => {
+  const workspace = user.value ? getHomeForRoles(user.value.roles) : '/'
+
+  const groups: Array<Array<Record<string, unknown>>> = [
+    [
+      {
+        label: 'Workspace home',
+        icon: 'i-lucide-layout-dashboard',
+        onSelect: () => navigateTo(workspace),
+      },
+    ],
+  ]
+
+  if (isPatient.value) {
+    groups.push([
+      {
+        label: 'My appointments',
+        icon: 'i-lucide-calendar',
+        onSelect: () => navigateTo('/patient/appointments'),
+      },
+      {
+        label: 'Request an appointment',
+        icon: 'i-lucide-calendar-plus',
+        onSelect: () => navigateTo('/appointments/book'),
+      },
+    ])
+  }
+
+  groups.push([
+    {
+      label: 'Sign out',
+      icon: 'i-lucide-log-out',
+      onSelect: handleSignOut,
+      class:
+        'text-emergency-600 hover:bg-emergency-50 dark:text-emergency-400 dark:hover:bg-emergency-900/20',
+    },
+  ])
+
+  return groups
+})
 
 async function handleSignOut() {
   try {
@@ -34,32 +80,4 @@ async function handleSignOut() {
   clearSession()
   await router.push('/auth/login')
 }
-
-const items = [
-  [
-    {
-      label: 'Your Profile',
-      icon: 'i-lucide-user',
-      click: () => navigateTo('/patient/profile'),
-    },
-    {
-      label: 'Settings',
-      icon: 'i-lucide-settings',
-      click: () => navigateTo('/patient/settings'),
-    },
-    {
-      label: 'Billing',
-      icon: 'i-lucide-credit-card',
-      click: () => navigateTo('/patient/bills'),
-    },
-  ],
-  [
-    {
-      label: 'Sign out',
-      icon: 'i-lucide-log-out',
-      click: handleSignOut,
-      class: 'text-emergency-600 hover:bg-emergency-50 dark:text-emergency-400 dark:hover:bg-emergency-900/20',
-    },
-  ],
-]
 </script>

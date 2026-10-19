@@ -99,7 +99,7 @@
                 type="tel"
                 autocomplete="tel"
                 class="input-field"
-                placeholder="(555) 000-0000"
+                placeholder="+234 803 000 0000"
               />
             </div>
 
@@ -199,13 +199,22 @@ async function handleRegister() {
         firstName: firstName.value,
         lastName: lastName.value,
         email: email.value,
+        phone: phone.value || undefined,
         password: password.value,
       },
     })
     await router.push('/auth/login')
     toast.add({ title: 'Account created', description: 'Please sign in', color: 'success' })
   } catch (error: any) {
-    toast.add({ title: error?.data?.statusMessage || 'Registration failed', color: 'error' })
+    // Validation failures carry a per-field list; the first message is the
+    // friendliest thing to show in a toast.
+    const issues = error?.data?.data?.issues
+    const description = Array.isArray(issues) && issues.length > 0 ? issues[0].message : undefined
+    toast.add({
+      title: error?.data?.statusMessage || 'Registration failed',
+      description,
+      color: 'error',
+    })
   } finally {
     loading.value = false
   }

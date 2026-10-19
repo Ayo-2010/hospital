@@ -98,7 +98,7 @@
 
 <script setup lang="ts">
 definePageMeta({
-  middleware: ['auth'],
+  middleware: ['auth', 'role'],
   roles: ['HEAD_OF_SURGERY'],
   layout: 'dashboard',
 })

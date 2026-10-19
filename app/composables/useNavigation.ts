@@ -185,6 +185,41 @@ export function getNavForRole(role: string) {
 }
 
 /**
+ * Where a signed-in user should land.
+ *
+ * A user can hold several roles, so the order below doubles as a priority list:
+ * an administrator who is also a doctor lands in the admin console. Every path
+ * returned here is the first entry of an existing workspace nav, so the target
+ * is a page that exists.
+ */
+const HOME_ROLE_PRIORITY = [
+  'SUPER_ADMIN',
+  'HOSPITAL_ADMIN',
+  'MANAGEMENT',
+  'HEAD_OF_SURGERY',
+  'SURGERY',
+  'DOCTOR',
+  'SURGEON',
+  'NURSE',
+  'RECEPTIONIST',
+  'LAB_TECHNICIAN',
+  'RADIOLOGIST',
+  'PHARMACIST',
+  'ACCOUNTANT',
+  'PATIENT',
+] as const
+
+export function getHomeForRoles(roles: readonly string[]) {
+  for (const role of HOME_ROLE_PRIORITY) {
+    if (roles.includes(role)) {
+      const nav = getNavForRole(role)
+      if (nav.length > 0) return nav[0].to
+    }
+  }
+  return '/'
+}
+
+/**
  * The first path segment of a workspace route mapped to the role that owns it.
  *
  * The sidebar previously derived the role straight from the URL, which broke
