@@ -3,6 +3,42 @@
 A hospital management platform: a public hospital website, a patient portal, and
 role-based workspaces for clinicians and hospital operations.
 
+[![MedCore Hospital homepage](docs/preview.jpg)](https://medcore-lac.vercel.app)
+
+**Live:** https://medcore-lac.vercel.app
+
+> Portfolio project with seeded demo data. It is not a certified clinical system and must not hold real patient information.
+
+## The problem
+
+A small hospital usually runs on three disconnected systems: a marketing site that cannot book anything, a phone line that takes appointment requests, and paper or spreadsheet lists that staff re-key into internally. Enterprise hospital software solves this, but it is priced and sized for large institutions.
+
+MedCore joins the three. A visitor can find a department or doctor and request an appointment anonymously. That request becomes a record the patient can see and cancel, the clinician can confirm or complete, and reception, nursing and billing can act on — all guarded by the same role and capability checks instead of separate logins.
+
+## What it is
+
+- **Public site** — departments, services, doctors, careers, health information and emergency guidance.
+- **Anonymous booking** — an appointment request form that does not force account creation first.
+- **Patient portal** — upcoming and past appointments with self-service cancellation.
+- **Clinician workspace** — a doctor's own clinic list with confirm, complete and cancel actions.
+- **Operations dashboards** — reception, nursing, laboratory, pharmacy, radiology, surgery, billing, management and administration, each behind role and permission checks.
+- **One versioned API** — every screen reads and writes through `/api/v1`, with a consistent response envelope.
+- **Auditability** — reads of individual patient and appointment records, and appointment changes, are written to an audit log with IP and user agent.
+
+## Stack
+
+Nuxt 4 and Vue 3 with Nuxt UI 4 and Tailwind CSS 4; PostgreSQL through Prisma 6; Zod validation; sealed, encrypted session cookies; bcrypt password hashing. The full table and setup steps are below.
+
+## What I'd do next
+
+1. **Test the authorization matrix.** Who may read or change an appointment is the highest-risk rule in the product; it deserves table-driven integration tests for owner, clinician, staff and admin.
+2. **Replace the in-process rate limiter with Redis.** It is correct for one instance and wrong the moment the app scales horizontally.
+3. **Send real notifications.** An anonymous request that nobody is emailed about is a lost patient; add delivery status and a retry path.
+4. **Plan the compliance work before real data.** Retention, field-level access, audit export and a documented breach process are prerequisites, not follow-ups.
+5. **Consolidate the dashboards.** Nine operational routes repeat table and filter patterns; a shared data layer with pagination and search would cut the maintenance cost.
+
+---
+
 ## What's included
 
 - **Public site** — departments, services, doctors, careers, health information,
