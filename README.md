@@ -9,6 +9,14 @@ role-based workspaces for clinicians and hospital operations.
 
 > Portfolio project with seeded demo data. It is not a certified clinical system and must not hold real patient information.
 
+## Screenshots
+
+### Homepage
+![Homepage](./assets/screenshots/homepage.png)
+
+### Mobile view
+![Mobile view](./assets/screenshots/mobile.png)
+
 ## The problem
 
 A small hospital usually runs on three disconnected systems: a marketing site that cannot book anything, a phone line that takes appointment requests, and paper or spreadsheet lists that staff re-key into internally. Enterprise hospital software solves this, but it is priced and sized for large institutions.
