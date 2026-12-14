@@ -4,25 +4,24 @@ on: push
 
 jobs:
   ci:
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
 
     strategy:
       matrix:
-        os: [ubuntu-latest]
         node: [24]
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Install node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
           cache: pnpm
 
-      - name: Enable corepack
-        run: corepack enable
+      - name: Install pnpm
+        run: corepack enable && corepack prepare pnpm@11.18.0 --activate
 
       - name: Install dependencies
         run: pnpm install
